@@ -8,80 +8,149 @@
 </head>
 <body>
     <div class="container">
+        <!-- En-tête -->
         <header>
             <h1>📋 Gestion des Fournisseurs</h1>
         </header>
 
-        <!-- Formulaire d'ajout -->
-        <section class="form-section">
-            <h2>Ajouter un fournisseur</h2>
-            <form id="fournisseurForm">
-                <div class="form-group">
-                    <input type="text" id="nom" placeholder="Nom du fournisseur" required>
-                    <input type="text" id="contact" placeholder="Personne de contact" required>
-                </div>
-                <div class="form-group">
-                    <input type="email" id="email" placeholder="Email" required>
-                    <input type="tel" id="telephone" placeholder="Téléphone" required>
-                </div>
-                <div class="form-group">
-                    <input type="text" id="specialite" placeholder="Spécialité" required>
-                    <input type="number" id="note" placeholder="Note (0-5)" min="0" max="5" step="0.1">
-                </div>
-                <div class="form-group">
-                    <input type="text" id="adresse" placeholder="Adresse complète">
-                </div>
-                <button type="submit">➕ Ajouter le fournisseur</button>
-            </form>
-        </section>
+        <!-- Navigation principale -->
+        <nav class="navbar">
+            <button class="nav-btn" onclick="afficherSection('accueil')">🏠 Accueil</button>
+            <button class="nav-btn" onclick="afficherSection('ajout')">➕ Ajouter un fournisseur</button>
+            <button class="nav-btn" onclick="afficherSection('tableau-bord')">📊 Tableau de bord</button>
+            <button class="nav-btn" onclick="afficherSection('liste')">📋 Liste des fournisseurs</button>
+        </nav>
 
-<!-- Tableau de bord -->
-<section class="dashboard">
-    <h2>📊 Tableau de Bord</h2>
-    <div class="stats-grid">
-        <div class="stat-card">
-            <h3>Total Fournisseurs</h3>
-            <span id="totalFournisseurs">0</span>
-        </div>
-        <div class="stat-card">
-            <h3>Note Moyenne</h3>
-            <span id="noteMoyenne">0</span>
-        </div>
-        <div class="stat-card">
-            <h3>Top Spécialité</h3>
-            <span id="topSpecialite">-</span>
-        </div>
-    </div>
-    <button onclick="genererRapportPDF()" style="margin-top: 15px; padding: 10px 15px; background: #2c3e50;">📄 Générer Rapport PDF</button>
-</section>
+        <!-- Contenu principal - Sections -->
+        <main class="main-content">
+            <!-- Section Accueil -->
+            <section id="accueil" class="content-section active">
+                <div class="welcome-section">
+                    <h2>Bienvenue dans le système de gestion des fournisseurs</h2>
+                    <p>Utilisez les boutons de navigation ci-dessus pour accéder aux différentes fonctionnalités :</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">➕</div>
+                            <h3>Ajouter un fournisseur</h3>
+                            <p>Enregistrez de nouveaux fournisseurs avec toutes leurs informations</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">📋</div>
+                            <h3>Liste des fournisseurs</h3>
+                            <p>Consultez et gérez tous vos fournisseurs enregistrés</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <h3>Tableau de bord</h3>
+                            <p>Visualisez les statistiques et métriques importantes</p>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-stats">
+                        <h3>Statistiques rapides</h3>
+                        <div class="stats-preview">
+                            <div class="stat-preview">
+                                <span class="stat-label">Total fournisseurs :</span>
+                                <span id="preview-total" class="stat-value">0</span>
+                            </div>
+                            <div class="stat-preview">
+                                <span class="stat-label">Note moyenne :</span>
+                                <span id="preview-note" class="stat-value">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-<!-- Liste des fournisseurs -->
-<section class="list-section">
-    <h2>Liste des fournisseurs</h2>
-    
-    <!-- Barre de recherche -->
-    <div class="search-bar">
-        <input type="text" id="searchInput" placeholder="🔍 Rechercher un fournisseur...">
+            <!-- Section Ajout de fournisseur -->
+            <section id="ajout" class="content-section">
+                <div class="form-section">
+                    <h2>Ajouter un fournisseur</h2>
+                    <form id="fournisseurForm">
+                        <div class="form-group">
+                            <input type="text" id="nom" placeholder="Nom du fournisseur" required>
+                            <input type="text" id="contact" placeholder="Personne de contact" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Email" required>
+                            <input type="tel" id="telephone" placeholder="Téléphone" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="specialite" placeholder="Spécialité" required>
+                            <input type="number" id="note" placeholder="Note (0-5)" min="0" max="5" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="adresse" placeholder="Adresse complète">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="submit-btn">➕ Ajouter le fournisseur</button>
+                            <button type="button" class="cancel-btn" onclick="afficherSection('accueil')">Annuler</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Section Tableau de bord -->
+            <section id="tableau-bord" class="content-section">
+                <div class="dashboard">
+                    <h2>📊 Tableau de Bord</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Fournisseurs</h3>
+                            <span id="totalFournisseurs">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Note Moyenne</h3>
+                            <span id="noteMoyenne">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Top Spécialité</h3>
+                            <span id="topSpecialite">-</span>
+                        </div>
+                    </div>
+                    <div class="dashboard-actions">
+                        <button onclick="genererRapportPDF()" class="pdf-btn">📄 Générer Rapport PDF</button>
+                        <button onclick="afficherSection('accueil')" class="back-btn">← Retour</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Liste des fournisseurs -->
+            <section id="liste" class="content-section">
+                <div class="list-section">
+                    <div class="list-header">
+                        <h2>Liste des fournisseurs</h2>
+                        <button onclick="afficherSection('accueil')" class="back-btn">← Retour</button>
+                    </div>
+                    
+                    <!-- Barre de recherche -->
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="🔍 Rechercher un fournisseur...">
+                    </div>
+                    
+                    <!-- Filtres avancés -->
+                    <div class="filters">
+                        <select id="filterSpecialite">
+                            <option value="">Toutes les spécialités</option>
+                        </select>
+                        <select id="filterNote">
+                            <option value="">Toutes les notes</option>
+                            <option value="5">⭐ 5 étoiles</option>
+                            <option value="4">⭐ 4+ étoiles</option>
+                            <option value="3">⭐ 3+ étoiles</option>
+                        </select>
+                        <button onclick="resetFilters()">🔄 Réinitialiser</button>
+                    </div>
+                    
+                    <div id="loading" class="loading">Chargement...</div>
+                    <div id="fournisseursList" class="fournisseurs-grid"></div>
+                </div>
+            </section>
+        </main>
     </div>
-    
-    <!-- Filtres avancés -->
-    <div class="filters">
-        <select id="filterSpecialite">
-            <option value="">Toutes les spécialités</option>
-        </select>
-        <select id="filterNote">
-            <option value="">Toutes les notes</option>
-            <option value="5">⭐ 5 étoiles</option>
-            <option value="4">⭐ 4+ étoiles</option>
-            <option value="3">⭐ 3+ étoiles</option>
-        </select>
-        <button onclick="resetFilters()">🔄 Réinitialiser</button>
-    </div>
-    
-    <div id="loading">Chargement...</div>
-    <div id="fournisseursList" class="fournisseurs-grid"></div>
-</section>
-</div>
 
     <!-- LIBRAIRIE PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
